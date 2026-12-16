@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blood Donation Details Tracking System</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f5;--surface:#fff;--ink:#14232b;--mute:#5a6b74;--line:#d3dde2;--red:#b5122f;--redsoft:#fbe3e7;--teal:#0d6b6e;--tealsoft:#d9eeee;--amber:#9a5b00;--ambersoft:#fdeccd;--ok:#1d7a3e;--oksoft:#dcf1e3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media not all{:root:not([data-theme="light"]){--bg:#0f1a1f;--surface:#17252c;--ink:#e6eef1;--mute:#93a6af;--line:#2b3d46;--red:#ff6b83;--redsoft:#3a1a22;--teal:#5cc7c9;--tealsoft:#15383a;--amber:#f2b552;--ambersoft:#3a2c12;--ok:#6fd592;--oksoft:#16331f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--surface:#17252c;--ink:#e6eef1;--mute:#93a6af;--line:#2b3d46;--red:#ff6b83;--redsoft:#3a1a22;--teal:#5cc7c9;--tealsoft:#15383a;--amber:#f2b552;--ambersoft:#3a2c12;--ok:#6fd592;--oksoft:#16331f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 20px;background:var(--surface);border-bottom:2px solid var(--red)}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.01em}.logo i{display:inline-block;width:12px;height:16px;background:var(--red);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-right:8px;vertical-align:-1px}
+.who{margin-left:auto;display:flex;gap:10px;align-items:center;color:var(--mute);font-size:13px}
+nav{display:flex;gap:4px;padding:8px 20px 0;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;color:var(--mute);font:inherit;font-weight:500;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ink);border-color:var(--red);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:20px}
+h2{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}h3{margin:0 0 10px;font-size:16px}
+.sub{color:var(--mute);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat b{display:block;font-size:28px;line-height:1.1;font-weight:800}.stat span{color:var(--mute);font-size:13px}
+.stat.warn b{color:var(--amber)}.stat.bad b{color:var(--red)}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:10px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.btn{border:0;border-radius:6px;padding:9px 14px;font:inherit;font-weight:700;background:var(--red);color:#fff;cursor:pointer}
+.btn.alt{background:var(--tealsoft);color:var(--teal)}.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.ok{background:var(--oksoft);color:var(--ok)}.bad{background:var(--redsoft);color:var(--red)}.warn{background:var(--ambersoft);color:var(--amber)}.info{background:var(--tealsoft);color:var(--teal)}
+.bc{color:var(--ink);vertical-align:middle}
+.mx td,.mx th{text-align:center;padding:6px 4px}.mx td{background:color-mix(in srgb,var(--red) calc(var(--n)*15%),var(--surface));font-weight:700}
+.roles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.role{text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:8px;padding:18px;cursor:pointer;color:var(--ink);font:inherit}
+.role:hover{border-color:var(--teal);border-left-color:var(--red)}.role b{font-size:17px;display:block;margin-bottom:4px}.role span{color:var(--mute);font-size:13px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);margin-top:8px}.flow b{color:var(--ink)}
+.req{border-left:5px solid var(--line)}.req.c0{border-left-color:var(--red)}.req.c1{border-left-color:var(--amber)}
+.mini{font-size:13px;color:var(--mute)}.note{background:var(--tealsoft);color:var(--teal);padding:8px 10px;border-radius:6px;font-size:13px;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:20}
+#toast.on{opacity:1}
+button.stat{display:block;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}button.stat:hover{border-color:var(--teal)}.mx td{cursor:pointer}:root[data-theme="dark"] .btn:not(.alt){color:#14232b}.btn.danger{background:var(--redsoft);color:var(--red)}:root[data-theme="dark"] .btn.danger{color:var(--red)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head>
+<body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+var DAY=864e5,KEY='bdts_v1',G=['O-','O+','A-','A+','B-','B+','AB-','AB+'],COMPS=['PRBC','PLT','FFP','WB'];
+var CN={PRBC:'Red cells (PRBC)',PLT:'Platelets',FFP:'Plasma (FFP)',WB:'Whole blood'};
+var DIS={thal:{l:'Thalassemia or sickle cell',c:['PRBC'],n:'Packed red cells, phenotype matched'},
+hemo:{l:'Hemophilia or bleeding disorder',c:['FFP'],n:'Fresh frozen plasma / cryoprecipitate'},
+dengue:{l:'Dengue',c:['PLT'],n:'Platelets (SDP / RDP)'},cancer:{l:'Cancer care',c:['PLT'],n:'Platelets (SDP / RDP)'},
+trauma:{l:'Trauma or surgery',c:['WB','PRBC'],n:'Whole blood, or O-negative red cells if group unknown'}};
+var ROLES={admin:{n:'Admin',d:'Controls users, stock parameters and the audit trail.',t:['dash','donors','lab','stock','req','admin']},
+lab:{n:'Lab technician',d:'Screens donors, collects, separates and barcodes units.',t:['dash','donors','lab','stock','req']},
+hosp:{n:'Hospital staff',d:'Raises requisitions and tracks dispatch.',t:['req']}};
+var TN={dash:'Dashboard',donors:'Donors',lab:'Lab separation',stock:'Stock and expiry',req:'Requests',admin:'Admin'};
+var S,role=null,tab='',sf='ALL',FQ={d:'',s:'',r:'',a:''},dv='all',sv='all',sg='ALL',rv='all';
+function now(){return Date.now()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function uid(p){S.n++;return p+S.n}
+function fd(t){return new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
+function ft(t){return new Date(t).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
+function seed(){
+ var t=now(),s={n:1000,P:{minHb:12.5,minAge:18,maxAge:65,minWt:45,gap:56,sh:{PRBC:42,PLT:5,FFP:365,WB:35}},donors:[],units:[],col:[],reqs:[],audit:[]};
+ var D=[['Asha Rao','O-',29,58,13.4,'North',90],['Vikram Shah','A+',34,76,14.8,'South',20],['Meera Nair','B+',41,62,12.1,'East',null],['Rohan Das','O+',23,70,15.2,'Central',120],['Sneha Iyer','AB-',31,54,13.0,'West',70],['Karan Mehta','A-',45,82,14.1,'North',200],['Divya Menon','B-',27,49,12.9,'South',60],['Arjun Pillai','AB+',52,88,15.0,'East',10],['Farah Khan','O-',36,64,13.8,'South',75],['Ishaan Gupta','A+',19,61,13.6,'Central',null]];
+ D.forEach(function(d,i){s.donors.push({id:'D-'+(2001+i),name:d[0],group:d[1],age:d[2],wt:d[3],hb:d[4],area:d[5],last:d[6]==null?null:t-d[6]*DAY,phone:'98450'+(10010+i*37)})});
+ var U=[['PRBC','O-',30],['PRBC','O-',12],['PRBC','A+',20],['PRBC','B+',5],['PRBC','O+',38],['PRBC','AB+',9],['PLT','A+',4],['PLT','O+',3],['PLT','B+',1],['PLT','O-',2],['FFP','AB+',100],['FFP','A+',60],['FFP','O+',200],['WB','O-',33],['WB','A+',10],['PRBC','A-',43]];
+ U.forEach(function(u,i){var c=t-u[2]*DAY;s.units.push({id:'BC-'+(3001+i)+u[0][0],comp:u[0],group:u[1],collected:c,expiry:c+s.P.sh[u[0]]*DAY,status:'available',donor:'D-'+(2001+i%10)})});
+ s.audit.push({t:t,who:'System',a:'Demo data loaded'});return s}
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function log(a){S.audit.unshift({t:now(),who:ROLES[role].n,a:a});save()}
+function toast(m){var e=document.getElementById('toast');e.textContent=m;e.className='on';clearTimeout(toast.h);toast.h=setTimeout(function(){e.className=''},2600)}
+function bars(id){var x=0,o='';for(var i=0;i<id.length;i++){var c=id.charCodeAt(i);for(var b=0;b<4;b++){var w=1+((c>>b)&1)*1.5;o+='<rect x="'+x+'" y="0" width="'+w+'" height="14"/>';x+=w+1.2}}return '<svg class="bc" viewBox="0 0 '+x+' 14" width="64" height="14" fill="currentColor" aria-hidden="true">'+o+'</svg>'}
+/* rules */
+function sp(g){return g.slice(-1)==='+'||g.slice(-1)==='-'?[g.slice(0,-1),g.slice(-1)]:[g,'']}
+function compat(comp,dg,rg){var d=sp(dg),r=sp(rg);
+ if(rg==='UNK'){return comp==='FFP'?d[0]==='AB':dg==='O-'}
+ if(comp==='FFP')return r[0]==='O'||d[0]==='AB'||d[0]===r[0];
+ if(comp==='PLT')return true;
+ return(d[0]==='O'||d[0]===r[0]||r[0]==='AB')&&(d[1]==='-'||r[1]==='+')}
+function elig(d){var P=S.P,r=[],days=d.last?Math.floor((now()-d.last)/DAY):null;
+ if(d.hb<P.minHb)r.push('Hb '+d.hb+' is below '+P.minHb);
+ if(d.age<P.minAge||d.age>P.maxAge)r.push('Age must be '+P.minAge+' to '+P.maxAge);
+ if(d.wt<P.minWt)r.push('Weight is below '+P.minWt+' kg');
+ if(days!==null&&days<P.gap)r.push('Only '+days+' days since last donation; wait '+(P.gap-days)+' more');
+ return r}
+function sweep(){var t=now(),ch=false;S.units.forEach(function(u){if(u.status==='available'&&u.expiry<t){u.status='expired';ch=true}});if(ch)save()}
+function dleft(u){return Math.ceil((u.expiry-now())/DAY)}
+function exChip(u){if(u.status==='expired')return '<span class="chip bad">Expired</span>';if(u.status!=='available')return '<span class="chip info">'+esc(u.status)+'</span>';var d=dleft(u);return d<=2?'<span class="chip bad">'+d+' d left</span>':d<=7?'<span class="chip warn">'+d+' d left</span>':'<span class="chip ok">'+d+' d left</span>'}
+function avail(){return S.units.filter(function(u){return u.status==='available'&&u.expiry>now()})}
+/* shell */
+function render(){sweep();var a=document.getElementById('app');
+ if(!role){a.innerHTML='<header><div class="logo"><i></i>Blood Donation Tracking System</div><div class="who">'+tbtn()+'</div></header><main><h2>Right blood. Right patient. Right time.</h2><p class="sub">Choose how you are signing in. Each role sees only its own screens.</p><div class="flow"><b>Register</b>&rarr;<b>Screen</b>&rarr;<b>Separate</b>&rarr;<b>Stock</b>&rarr;<b>Match</b>&rarr;<b>Dispatch</b>&rarr;<b>Audit</b></div><div class="roles">'+Object.keys(ROLES).map(function(k){return '<button class="role" onclick="login(\''+k+'\')"><b>'+ROLES[k].n+'</b><span>'+ROLES[k].d+'</span></button>'}).join('')+'</div></main>';return}
+ var T=ROLES[role].t;if(T.indexOf(tab)<0)tab=T[0];
+ a.innerHTML='<header><div class="logo"><i></i>Blood Donation Tracking</div><div class="who">'+ROLES[role].n+''+tbtn()+'<button class="btn alt sm" onclick="switchRole()">Switch role</button></div></header><nav>'+T.map(function(t){return '<button class="'+(t===tab?'on':'')+'" onclick="go(\''+t+'\')">'+TN[t]+'</button>'}).join('')+'</nav><main>'+V[tab]()+'</main>'}
+function switchRole(){role=null;tab='';render()}
+function login(r){role=r;tab='';render()}
+var V={};
+V.dash=function(){var av=avail(),soon=av.filter(function(u){return dleft(u)<=3}),ex=S.units.filter(function(u){return u.status==='expired'}),el=S.donors.filter(function(d){return!elig(d).length}),op=S.reqs.filter(function(r){return r.status!=='Dispatched'});
+ var m='<table class="mx"><tr><th></th>'+G.map(function(g){return '<th>'+g+'</th>'}).join('')+'</tr>'+COMPS.map(function(c){return '<tr><th>'+CN[c]+'</th>'+G.map(function(g){var n=av.filter(function(u){return u.comp===c&&u.group===g}).length;return '<td style="--n:'+Math.min(n,6)+'" onclick="gC('+COMPS.indexOf(c)+','+G.indexOf(g)+')">'+n+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+ var al=soon.sort(function(a,b){return a.expiry-b.expiry}).map(function(u){return '<tr><td>'+bars(u.id)+' '+u.id+'</td><td>'+CN[u.comp]+' '+u.group+'</td><td>'+exChip(u)+'</td></tr>'}).join('')||'<tr><td class="mini">No units expire in the next 3 days.</td></tr>';
+ return '<h2>Dashboard</h2><p class="sub">Live stock, expiry and demand. Select any box or grid cell to see the full details.</p><div class="grid"><button class="card stat" onclick="gA()"><b>'+av.length+'</b><span>Units available</span></button><button class="card stat '+(soon.length?'warn':'')+'" onclick="gS()"><b>'+soon.length+'</b><span>Expiring within 3 days</span></button><button class="card stat '+(ex.length?'bad':'')+'" onclick="gE()"><b>'+ex.length+'</b><span>Expired (wasted)</span></button><button class="card stat" onclick="gD()"><b>'+el.length+'/'+S.donors.length+'</b><span>Donors eligible today</span></button><button class="card stat" onclick="gR()"><b>'+op.length+'</b><span>Open requests</span></button></div><div class="two"><div class="card"><h3>Available units by component and group</h3><div class="scroll">'+m+'</div></div><div class="card"><h3>Expiry alerts (issue first)</h3><div class="scroll"><table>'+al+'</table></div></div></div>'+legend()};
+V.donors=function(){
+ var rows=S.donors.filter(dfil).map(function(d){var e=elig(d);return '<tr><td>'+esc(d.name)+'<div class="mini">'+d.id+' &middot; '+esc(d.phone)+'</div></td><td><b>'+d.group+'</b></td><td>'+esc(d.area)+(d.pin?'<div class="mini">'+esc(d.pin)+'</div>':'')+'</td><td class="mini">Hb '+d.hb+' &middot; '+d.age+' y &middot; '+d.wt+' kg<br>Last: '+(d.last?fd(d.last):'never')+'</td><td>'+(e.length?'<span class="chip bad">Not eligible</span><div class="mini">'+esc(e[0])+'</div>':'<span class="chip ok">Eligible</span>')+'</td><td>'+dbtn('delDonor',d.id,'Delete')+'</td></tr>'}).join('')||'<tr><td colspan="6" class="mini">No donors match.</td></tr>';
+ return '<h2>Donor management</h2><p class="sub">Registration and automatic screening on Hb, age, weight and the '+S.P.gap+'-day rest window.</p><div class="two"><div class="card"><h3>Register donor</h3><form onsubmit="return addDonor(this)"><div class="row"><label>Full name<input name="n" required></label><label>Phone<input name="p" required pattern="[0-9]{10}" title="10 digits"></label></div><div class="row"><label>Blood group<select name="g">'+G.map(function(g){return '<option>'+g+'</option>'}).join('')+'</select></label></div><label>Full address<textarea name="a" rows="2" required placeholder="House no., street, locality, city"></textarea></label><div class="row"><label>Pincode<input name="pin" required pattern="[0-9]{6}" inputmode="numeric" maxlength="6" placeholder="6 digits" title="Enter a 6-digit pincode"></label><label>Age<input name="ag" type="number" min="1" max="99" required></label><label>Weight (kg)<input name="w" type="number" min="1" step="0.1" required></label><label>Hb (g/dL)<input name="h" type="number" step="0.1" min="3" max="22" required></label></div><label>Last donation (leave empty if first time)<input name="l" type="date" max="'+new Date().toISOString().slice(0,10)+'"></label><button class="btn">Register and screen</button></form></div><div class="card"><h3>Donor register</h3><div class="row">'+sbox('sd','d','Name, ID, phone, group, address, pincode, status')+'<label>Show<select onchange="dv=this.value;render()">'+opts([['all','All donors'],['eligible','Eligible today'],['deferred','Deferred']],dv)+'</select></label></div><p class="mini">'+S.donors.filter(dfil).length+' of '+S.donors.length+' donors shown '+(S.donors.length?dbtn('clearDonors','','Clear all donors'):'')+'</p><div class="scroll"><table><tr><th>Donor</th><th>Group</th><th>Address</th><th>Screening</th><th>Status</th><th></th></tr>'+rows+'</table></div></div></div>'};
+function addDonor(f){var v=f.elements,d={id:'D-'+(2000+S.donors.length+1+Math.floor(Math.random()*0)),name:v.n.value.trim(),phone:v.p.value,group:v.g.value,area:v.a.value.trim(),pin:v.pin.value.trim(),age:+v.ag.value,wt:+v.w.value,hb:+v.h.value,last:v.l.value?new Date(v.l.value).getTime():null};
+ while(S.donors.some(function(x){return x.id===d.id}))d.id='D-'+(+d.id.slice(2)+1);
+ S.donors.push(d);var e=elig(d);log('Registered donor '+d.id+' ('+(e.length?'deferred: '+e[0]:'eligible')+')');toast(e.length?'Registered, but deferred: '+e[0]:'Registered. Donor is eligible.');render();return false}
+V.lab=function(){
+ var ok=S.donors.filter(function(d){return!elig(d).length}),pend=S.col.filter(function(c){return!c.done});
+ return '<h2>Lab separation</h2><p class="sub">Collect from an eligible donor, then separate into barcoded red cells, platelets and plasma.</p><div class="two"><div class="card"><h3>New collection</h3>'+(ok.length?'<form onsubmit="return collect(this)"><label>Eligible donor<select name="d">'+ok.map(function(d){return '<option value="'+d.id+'">'+esc(d.name)+' ('+d.group+', '+esc(d.pin||d.area)+')</option>'}).join('')+'</select></label><label><input type="checkbox" name="wb" style="display:inline;width:auto;margin:0 6px 0 0"> Keep as whole blood (skip separation)</label><button class="btn">Record collection</button></form>':'<p class="mini">No donor is eligible right now.</p>')+'<div class="note">Shelf life: red cells '+S.P.sh.PRBC+' d, platelets '+S.P.sh.PLT+' d, plasma '+S.P.sh.FFP+' d, whole blood '+S.P.sh.WB+' d.</div></div><div class="card"><h3>Awaiting separation ('+pend.length+')</h3>'+(pend.length>1?'<p>'+dbtn('clearCol','','Clear all pending')+'</p>':'')+(pend.map(function(c){return '<p><b>'+c.id+'</b> &middot; '+c.group+' &middot; '+fd(c.t)+' <button class="btn sm" onclick="sepr(\''+c.id+'\')">Separate and barcode</button> '+dbtn('delCol',c.id,'Delete')+'</p>'}).join('')||'<p class="mini">Nothing waiting.</p>')+'</div></div>'+legend()};
+function mkUnit(comp,group,donor){var t=now();return{id:uid('BC-')+comp[0],comp:comp,group:group,collected:t,expiry:t+S.P.sh[comp]*DAY,status:'available',donor:donor}}
+function collect(f){var d=S.donors.find(function(x){return x.id===f.elements.d.value});if(!d||elig(d).length)return false;d.last=now();
+ if(f.elements.wb.checked){var u=mkUnit('WB',d.group,d.id);S.units.push(u);log('Collected whole blood '+u.id+' from '+d.id);toast('Whole blood unit '+u.id+' added to stock.')}
+ else{var c={id:uid('COL-'),donor:d.id,group:d.group,t:now(),done:false};S.col.push(c);log('Collection '+c.id+' from '+d.id);toast('Collected. Separate it next.')}
+ save();render();return false}
+function sepr(id){var c=S.col.find(function(x){return x.id===id});if(!c)return;c.done=true;var us=['PRBC','PLT','FFP'].map(function(k){var u=mkUnit(k,c.group,c.donor);S.units.push(u);return u.id});log('Separated '+id+' into '+us.join(', '));toast('Created '+us.join(', '));save();render()}
+V.stock=function(){var GR={},cn={};avail().sort(function(a,b){return a.expiry-b.expiry}).forEach(function(u){var k=u.comp+u.group;cn[k]=(cn[k]||0)+1;GR[u.id]=cn[k]});var qq=FQ.s.trim().toLowerCase(),l=S.units.filter(function(u){var ok=u.status==='available'&&u.expiry>now();return(sf==='ALL'||u.comp===sf)&&(sg==='ALL'||u.group===sg)&&(sv==='all'||(sv==='avail'&&ok)||(sv==='soon'&&ok&&dleft(u)<=3)||(sv==='expired'&&u.status==='expired')||(sv==='issued'&&u.status.indexOf('issued')===0))&&(!qq||[u.id,CN[u.comp],u.group,u.donor,u.status].join(' ').toLowerCase().indexOf(qq)>=0)}).sort(function(a,b){var x=a.status==='available'?0:1,y=b.status==='available'?0:1;return x-y||a.expiry-b.expiry}),rank={};
+ var rows=l.map(function(u){var r='';if(GR[u.id]){r=GR[u.id]===1?'<span class="chip info">Issue first</span>':'#'+GR[u.id]}return '<tr><td>'+bars(u.id)+'<div class="mini">'+u.id+'</div></td><td>'+CN[u.comp]+'</td><td><b>'+u.group+'</b></td><td>'+fd(u.collected)+'</td><td>'+fd(u.expiry)+'</td><td>'+esc(u.donor)+'</td><td>'+exChip(u)+'</td><td>'+r+'</td><td>'+dbtn('delUnit',u.id,'Delete')+'</td></tr>'}).join('')||'<tr><td colspan="9" class="mini">No units match.</td></tr>';
+ var hasEx=S.units.some(function(u){return u.status==='expired'});
+ return '<h2>Stock and expiry</h2><p class="sub">Earliest expiry is issued first within each component and group (FIFO).</p>'+legend()+'<div class="card"><div class="row" style="align-items:end">'+sbox('ss','s','Barcode, group, donor, status')+'<label>Show<select onchange="sv=this.value;render()">'+opts([['all','All units'],['avail','Available'],['soon','Expiring in 3 days'],['expired','Expired'],['issued','Issued']],sv)+'</select></label><label>Group<select onchange="sg=this.value;render()"><option value="ALL">All</option>'+opts(G.map(function(g){return[g,g]}),sg)+'</select></label><label>Component<select onchange="sf=this.value;render()"><option value="ALL">All</option>'+COMPS.map(function(c){return '<option value="'+c+'"'+(sf===c?' selected':'')+'>'+CN[c]+'</option>'}).join('')+'</select></label>'+(hasEx?'<div><button class="btn alt" onclick="disc()">Discard expired units</button></div>':'')+(S.units.length?'<div>'+dbtn('clearStock','','Clear all stock')+'</div>':'')+'</div><p class="mini">'+l.length+' of '+S.units.length+' units shown</p><div class="scroll"><table><tr><th>Barcode</th><th>Component</th><th>Group</th><th>Collected</th><th>Expires</th><th>Donor ID</th><th>Status</th><th>FIFO</th><th></th></tr>'+rows+'</table></div></div>'};
+function disc(){var n=0;S.units=S.units.filter(function(u){if(u.status==='expired'){n++;S.wasted=(S.wasted||0)+1;return false}return true});log('Discarded '+n+' expired units');toast(n+' expired units discarded');save();render()}
+V.req=function(){
+ var pr={Critical:0,Urgent:1,Routine:2},q=S.reqs.filter(rfil).sort(function(a,b){return(a.status==='Dispatched')-(b.status==='Dispatched')||pr[a.urg]-pr[b.urg]||a.t-b.t});
+ var cards=q.map(function(r){var done=r.status==='Dispatched',need=r.qty-r.issued.length,dz=dinfo(r);
+  return '<div class="card req c'+pr[r.urg]+'"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+r.id+' &middot; '+esc(r.hosp)+'</b><span class="chip '+(r.urg==='Critical'?'bad':r.urg==='Urgent'?'warn':'info')+'">'+r.urg+'</span></div><div class="mini">'+esc(r.pat)+' &middot; '+dz.l+' &middot; needs '+r.qty+' &times; '+dz.c.map(function(c){return CN[c]}).join(' / ')+' &middot; group '+(r.grp==='UNK'?'unknown (emergency)':r.grp)+' &middot; '+esc(r.area)+(r.pin?' - '+esc(r.pin):'')+'<br>Raised '+ft(r.t)+(r.phe?' &middot; Phenotype: '+esc(r.phe):'')+'</div>'
+  +(r.reason?'<p><b>Reason:</b> '+esc(r.reason)+'</p>':'')+(r.issued.length?'<p>Issued: '+r.issued.map(function(i){return '<span class="chip ok">'+i+'</span>'}).join(' ')+'</p>':'')
+  +(done?'<p><span class="chip ok">Dispatched</span> matched in '+Math.max(0.1,((r.dt-r.t)/60000)).toFixed(1)+' min (target under 5)</p>':'<p><span class="chip warn">'+esc(r.status)+'</span> '+(role!=='hosp'?'<button class="btn sm" onclick="dispatch(\''+r.id+'\')">Match and dispatch</button>':'<span class="mini">Waiting for the blood bank to dispatch.</span>')+'</p>')
+  +(r.alerts.length?'<div class="note">Nearby compatible donors alerted:</div>'+r.alerts.map(function(a){var d=S.donors.find(function(x){return x.id===a.d});return d?'<div class="mini">'+esc(d.name)+' ('+d.group+', '+esc(d.pin||d.area)+', '+esc(d.phone)+') '+(a.ok?'<span class="chip ok">Responded</span>':(role!=='hosp'?'<button class="btn sm alt" onclick="resp(\''+r.id+'\',\''+d.id+'\')">Mark responded</button>':'<span class="chip warn">Pending</span>'))+'</div>':''}).join(''):'')+'<p>'+dbtn('delReq',r.id,r.status==='Dispatched'?'Delete record':'Cancel and delete')+'</p></div>'}).join('')||'<p class="mini">No requests to show.</p>';
+ return '<h2>Request engine</h2><p class="sub">Critical cases are served first. The system picks the component the disease needs.</p>'+legend()+'<div class="two"><div class="card"><h3>New requisition</h3><form onsubmit="return addReq(this)"><div class="row"><label>Hospital<input name="h" required value="City General"></label></div><label>Full address<textarea name="a" rows="2" required placeholder="Hospital name, street, locality, city"></textarea></label><div class="row"><label>Pincode<input name="pin" required pattern="[0-9]{6}" inputmode="numeric" maxlength="6" placeholder="6 digits" title="Enter a 6-digit pincode"></label><label>Patient name<input name="p" required></label><label>Patient blood group<select name="g">'+G.map(function(g){return '<option>'+g+'</option>'}).join('')+'<option value="UNK">Unknown (emergency)</option></select></label></div><label>Condition<select name="d" onchange="condChange(this)">'+Object.keys(DIS).map(function(k){return '<option value="'+k+'">'+DIS[k].l+'</option>'}).join('')+'<option value="other">Other:</option></select></label><div class="note" id="dn">'+DIS.thal.n+'</div><div id="oth" style="display:none"><div class="row"><label>Type the condition<input name="cd" placeholder="Describe the condition"></label><label>Blood component needed<select name="oc"><option value="ANY">Any suitable</option>'+COMPS.map(function(c){return '<option value="'+c+'">'+CN[c]+'</option>'}).join('')+'</select></label></div></div><label>Reason for blood request<textarea name="r" rows="3" required placeholder="Describe why blood is needed, e.g. scheduled transfusion, severe anemia, post-operative bleeding"></textarea></label><div class="row"><label>Units<input name="q" type="number" min="1" max="10" value="1" required></label><label>Urgency<select name="u"><option>Critical</option><option>Urgent</option><option selected>Routine</option></select></label></div><label>Phenotype details (optional)<input name="f" placeholder="e.g. Rh, Kell, Duffy"></label><button class="btn">Submit requisition</button></form></div><div><div class="card"><div class="row">'+sbox('sr','r','Hospital, patient, reason, ID, status')+'<label>Show<select onchange="rv=this.value;render()">'+opts([['all','All requests'],['open','Open'],['dispatched','Dispatched'],['critical','Critical only']],rv)+'</select></label></div>'+(role!=='hosp'&&S.reqs.length?'<p>'+dbtn('clearReqs','','Clear all requests')+'</p>':'')+'</div>'+cards+'</div></div>'};
+function addReq(f){var v=f.elements,r={id:uid('REQ-'),hosp:v.h.value.trim(),area:v.a.value.trim(),pin:v.pin.value.trim(),pat:v.p.value.trim(),grp:v.g.value,dis:v.d.value,qty:+v.q.value,urg:v.u.value,phe:v.f.value.trim(),reason:v.r.value.trim(),cond:v.cd.value.trim(),oc:v.oc.value,t:now(),status:'Pending',issued:[],alerts:[]};S.reqs.push(r);log('Requisition '+r.id+' ('+r.urg+', '+dinfo(r).l+')');toast('Requisition '+r.id+' logged');save();render();return false}
+function dispatch(id){var r=S.reqs.find(function(x){return x.id===id}),dz=dinfo(r),need=r.qty-r.issued.length;sweep();
+ var c=avail().filter(function(u){return dz.c.indexOf(u.comp)>=0&&compat(u.comp,u.group,r.grp)}).sort(function(a,b){return a.expiry-b.expiry});
+ var take=c.slice(0,need);take.forEach(function(u){u.status='issued to '+r.id;r.issued.push(u.id)});
+ if(r.issued.length>=r.qty){r.status='Dispatched';r.dt=now();log('Dispatched '+r.issued.join(', ')+' to '+r.hosp+' for '+r.id);toast('Dispatched '+take.length+' unit(s), earliest expiry first.')}
+ else{r.status=(r.issued.length?'Partial: ':'No stock: ')+'donors alerted';var oc=dz.c[0]==='PLT'||dz.c[0]==='FFP'?dz.c[0]:'PRBC';
+  var ds=S.donors.filter(function(d){return!elig(d).length&&compat(oc,d.group,r.grp)&&!r.alerts.some(function(a){return a.d===d.id})}).sort(function(a,b){return near(b,r)-near(a,r)}).slice(0,5);
+  ds.forEach(function(d){r.alerts.push({d:d.id,ok:false})});log('Shortage on '+r.id+': issued '+take.length+', alerted '+ds.length+' donors');toast(ds.length?'Short on stock. '+ds.length+' compatible donors alerted.':'Short on stock and no compatible eligible donor found.')}
+ save();render()}
+function resp(rid,did){var r=S.reqs.find(function(x){return x.id===rid}),a=r.alerts.find(function(x){return x.d===did});a.ok=true;log('Donor '+did+' responded to '+rid);toast('Response recorded. Collect in the lab.');save();render()}
+V.admin=function(){var P=S.P;
+ var perm=[['Admin','All screens, parameters, audit'],['Lab technician','Dashboard, donors, lab, stock, dispatch requests'],['Hospital staff','Requisitions only']].map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('');
+ var au=S.audit.filter(afil).slice(0,100).map(function(a){return '<tr><td class="mini">'+ft(a.t)+'</td><td>'+esc(a.who)+'</td><td>'+esc(a.a)+'</td></tr>'}).join('');
+ return '<h2>Admin control</h2><p class="sub">Inventory parameters, privileges and the audit trail.</p><div class="two"><div class="card"><h3>Inventory and screening parameters</h3><form onsubmit="return setP(this)"><div class="row"><label>Min Hb<input name="hb" type="number" step="0.1" value="'+P.minHb+'"></label><label>Min weight (kg)<input name="w" type="number" value="'+P.minWt+'"></label></div><div class="row"><label>Min age<input name="a1" type="number" value="'+P.minAge+'"></label><label>Max age<input name="a2" type="number" value="'+P.maxAge+'"></label><label>Rest gap (days)<input name="g" type="number" value="'+P.gap+'"></label></div><div class="row"><label>PRBC days<input name="s1" type="number" value="'+P.sh.PRBC+'"></label><label>Platelet days<input name="s2" type="number" value="'+P.sh.PLT+'"></label><label>Plasma days<input name="s3" type="number" value="'+P.sh.FFP+'"></label><label>Whole blood days<input name="s4" type="number" value="'+P.sh.WB+'"></label></div><button class="btn">Save parameters</button> '+dbtn('resetDemo','','Reset demo data')+' '+dbtn('clearAll','','Clear all data')+'<p class="mini">New shelf-life values apply to units collected from now on.</p></form><h3 style="margin-top:16px">User privileges</h3><table>'+perm+'</table></div><div class="card"><h3>Security log</h3>'+sbox('sa','a','Search user or action')+'<p>'+dbtn('clearAudit','','Clear audit log')+'</p><div class="scroll" style="max-height:520px"><table><tr><th>Time</th><th>User</th><th>Action</th></tr>'+au+'</table></div></div></div>'};
+function setP(f){var v=f.elements,P=S.P;P.minHb=+v.hb.value;P.minWt=+v.w.value;P.minAge=+v.a1.value;P.maxAge=+v.a2.value;P.gap=+v.g.value;P.sh={PRBC:+v.s1.value,PLT:+v.s2.value,FFP:+v.s3.value,WB:+v.s4.value};log('Inventory parameters updated');toast('Parameters saved');save();render();return false}
+function go(t,v,c,g){if(ROLES[role].t.indexOf(t)<0)return;tab=t;sv='all';sf='ALL';sg='ALL';dv='all';rv='all';FQ={d:'',s:'',r:'',a:''};if(t==='stock'){sv=v||'all';sf=c||'ALL';sg=g||'ALL'}else if(t==='donors')dv=v||'all';else if(t==='req')rv=v||'all';render();window.scrollTo(0,0)}
+function gA(){go('stock','avail')}function gS(){go('stock','soon')}function gE(){go('stock','expired')}function gD(){go('donors','eligible')}function gR(){go('req','open')}function gC(a,b){go('stock','avail',COMPS[a],G[b])}
+function opts(l,c){return l.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===c?' selected':'')+'>'+x[1]+'</option>'}).join('')}
+function sbox(id,k,ph){return '<label>Search<input id="'+id+'" type="search" value="'+esc(FQ[k])+'" placeholder="'+esc(ph)+'" oninput="FQ.'+k+'=this.value;rerender(this.id)"></label>'}
+function rerender(id){render();var e=document.getElementById(id);if(e){e.focus();var n=e.value.length;try{e.setSelectionRange(n,n)}catch(x){}}}
+function dfil(d){var e=elig(d);if(dv==='eligible'&&e.length)return false;if(dv==='deferred'&&!e.length)return false;var q=FQ.d.trim().toLowerCase();if(!q)return true;return[d.id,d.name,d.phone,d.group,d.area,d.pin,d.age+' y',d.wt+' kg','hb '+d.hb,d.last?fd(d.last):'never',e.length?'not eligible deferred '+e.join(' '):'eligible'].join(' ').toLowerCase().indexOf(q)>=0}
+function rfil(r){if(rv==='open'&&r.status==='Dispatched')return false;if(rv==='dispatched'&&r.status!=='Dispatched')return false;if(rv==='critical'&&r.urg!=='Critical')return false;var q=FQ.r.trim().toLowerCase();return!q||[r.id,r.hosp,r.pat,r.reason,dinfo(r).l,r.pin,r.urg,r.status,r.area,r.grp,r.phe,r.issued.join(' ')].join(' ').toLowerCase().indexOf(q)>=0}
+function afil(a){var q=FQ.a.trim().toLowerCase();return!q||(a.who+' '+a.a+' '+ft(a.t)).toLowerCase().indexOf(q)>=0}
+function theme(){try{return localStorage.getItem('bdts_theme')||'light'}catch(e){return'light'}}
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme())}
+function toggleTheme(){var n=theme()==='dark'?'light':'dark';try{localStorage.setItem('bdts_theme',n)}catch(e){}applyTheme();render()}
+function tbtn(){return '<button class="btn alt sm" onclick="toggleTheme()">'+(theme()==='dark'?'Light mode':'Dark mode')+'</button>'}
+function two(b){if(b.dataset.armed){window[b.dataset.f](b.dataset.a);return}b.dataset.armed='1';b.dataset.old=b.textContent;b.textContent='Click again to confirm';setTimeout(function(){if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent=b.dataset.old}},3500)}
+function dbtn(f,a,l){return '<button class="btn sm danger" data-f="'+f+'" data-a="'+esc(a||'')+'" onclick="two(this)">'+l+'</button>'}
+function relU(m){S.units.forEach(function(u){if(m(u))u.status=u.expiry>now()?'available':'expired'})}
+function unlink(m){S.reqs.forEach(function(r){var k=r.issued.length;r.issued=r.issued.filter(function(i){return!m(i)});if(r.issued.length<k&&r.status==='Dispatched'){r.status='Pending';delete r.dt}})}
+function delDonor(id){var d=S.donors.find(function(x){return x.id===id});S.donors=S.donors.filter(function(x){return x.id!==id});log('Deleted donor '+id+(d?' ('+d.name+')':''));toast('Donor deleted');render()}
+function clearDonors(){var n=S.donors.length;S.donors=[];log('Cleared donor register ('+n+' donors)');toast('All donors cleared');render()}
+function delUnit(id){S.units=S.units.filter(function(u){return u.id!==id});unlink(function(i){return i===id});log('Deleted stock unit '+id);toast('Unit '+id+' deleted');render()}
+function clearStock(){var n=S.units.length;S.units=[];unlink(function(){return true});log('Cleared all stock ('+n+' units)');toast('All stock cleared');render()}
+function delCol(id){S.col=S.col.filter(function(c){return c.id!==id});log('Deleted pending collection '+id);toast('Collection deleted');render()}
+function clearCol(){S.col=S.col.filter(function(c){return c.done});log('Cleared pending collections');toast('Pending collections cleared');render()}
+function delReq(id){relU(function(u){return u.status==='issued to '+id});S.reqs=S.reqs.filter(function(r){return r.id!==id});log('Deleted request '+id+' (issued units returned to stock)');toast('Request deleted');render()}
+function clearReqs(){relU(function(u){return u.status.indexOf('issued')===0});var n=S.reqs.length;S.reqs=[];log('Cleared all requests ('+n+')');toast('All requests cleared');render()}
+function clearAudit(){S.audit=[];log('Audit log cleared');toast('Audit log cleared');render()}
+function clearAll(){S.donors=[];S.units=[];S.col=[];S.reqs=[];S.audit=[];log('Cleared all registries');toast('Everything cleared');render()}
+function resetDemo(){S=seed();save();toast('Demo data restored');render()}
+function dinfo(r){if(r.dis==='other'){return{l:'Other: '+(r.cond||'unspecified'),c:r.oc&&r.oc!=='ANY'?[r.oc]:COMPS.slice()}}return DIS[r.dis]}
+function condChange(s){var o=s.value==='other',e=document.getElementById('oth');e.style.display=o?'block':'none';e.querySelector('input').required=o;document.getElementById('dn').textContent=o?'Type the condition and choose the component needed':DIS[s.value].n}
+function near(d,r){var s=0;if(d.pin&&r.pin){if(d.pin===r.pin)s+=4;else if(d.pin.slice(0,3)===r.pin.slice(0,3))s+=2}if(d.area&&(r.area||'').toLowerCase().indexOf(d.area.toLowerCase())>=0)s+=1;return s}
+function legend(){var P=S.P.sh;return '<div class="card"><h3>Component guide</h3><div class="grid">'+[['PRBC','Packed Red Blood Cells','Red cells that carry oxygen. Used for anemia, thalassemia, sickle cell, trauma or surgery.',P.PRBC],['FFP','Fresh Frozen Plasma','Plasma with clotting factors, frozen after collection. Used for hemophilia and bleeding disorders.',P.FFP],['PLT','Platelets','Cells that help blood clot. Used for dengue and cancer care.',P.PLT],['WB','Whole Blood','Unseparated blood. Used mainly in trauma or surgery.',P.WB]].map(function(x){return '<div><b>'+x[0]+'</b> = '+x[1]+'<div class="mini">'+x[2]+' Shelf life: '+x[3]+' days.</div></div>'}).join('')+'</div></div>'}
+applyTheme();S=load();render();
+</script></body></html>
